@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dual-water-tank-mcp"
+version = "0.1.0"
+description = "Dual water tank lithium-ion full-cell model fitting tools and a lightweight MCP server."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "openpyxl",
+  "xlrd",
+]
+keywords = ["battery", "lithium-ion", "dual-water-tank", "mcp", "model-context-protocol"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+]
+
+[project.scripts]
+dual-water-tank = "dual_water_tank_mcp.cli:main"
+dual-water-tank-mcp = "dual_water_tank_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["dual_water_tank_mcp*"]

@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+include NOTICE
+include requirements.txt
+recursive-include scripts *.py
+recursive-include test_cases *
+recursive-include references *
