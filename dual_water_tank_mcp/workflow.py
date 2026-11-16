@@ -340,6 +340,11 @@ def fit_file(
         "voltage_range_V": [float(np.nanmin(data.voltage)), float(np.nanmax(data.voltage))],
         "outputs": {},
     }
+    if result["current_source"] == "default_zero":
+        result["warnings"] = [
+            "Current was not provided and could not be inferred from the filename; using 0 A. "
+            "R is not identifiable in this fit and must not be interpreted as a fitted resistance."
+        ]
     if save_outputs:
         out_dir.mkdir(parents=True, exist_ok=True)
         curve_path = out_dir / "fitted_curve.csv"
