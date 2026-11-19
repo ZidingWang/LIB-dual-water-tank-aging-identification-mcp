@@ -11,6 +11,18 @@ The project keeps a two-layer structure:
 
 If you need to fix or improve the model later, edit the core code under `dual_water_tank_mcp/`, then restart the MCP server.
 
+## Dual-Water-Tank Model
+
+<img src="references/figures/dual-water-tank-model.png" width="480" alt="Dual-water-tank model showing the positive and negative electrodes as connected tanks">
+
+*Figure 3. Water-tank analogy for the positive and negative electrodes.*
+
+<img src="references/figures/dual-water-tank-voltage-fit.png" width="700" alt="Measured and simulated voltage–capacity curves for a graphite/LFP cell when fresh and after 330, 690, and 1,020 cycles">
+
+*Figure 10. Measured and simulated voltage–capacity curves for a graphite/LFP cell at (a) 0, (b) 330, (c) 690, and (d) 1,020 cycles.*
+
+Both figures are from [Han et al., Journal of Power Sources 251 (2014), 38–54](https://doi.org/10.1016/j.jpowsour.2013.11.029).
+
 ## Features
 
 - Reads `.xlsx`, `.xls`, `.csv`, `.txt`, and `.tsv` battery test data.
@@ -387,6 +399,18 @@ Apache License 2.0 includes an explicit patent license and patent termination la
 - `dual_water_tank_mcp/server.py`：MCP 薄接口层，只负责把核心函数暴露成 MCP 工具。
 
 后续如果需要修正或改进模型，直接改 `dual_water_tank_mcp/` 下的核心代码，然后重启 MCP 服务即可。
+
+## 双水箱模型
+
+<img src="references/figures/dual-water-tank-model.png" width="480" alt="双水箱模型示意图，相连的两个水箱分别代表正极和负极">
+
+*图 3．用相连的两个水箱表示电池的正极和负极。*
+
+<img src="references/figures/dual-water-tank-voltage-fit.png" width="700" alt="石墨/磷酸铁锂电池在初始状态及循环 330、690 和 1020 次后的实测与仿真电压–容量曲线">
+
+*图 10．石墨/磷酸铁锂电池的实测与仿真电压–容量曲线，(a)–(d) 分别对应 0、330、690 和 1020 次循环。*
+
+两图均引自 [Han 等，Journal of Power Sources 251 (2014), 38–54](https://doi.org/10.1016/j.jpowsour.2013.11.029)。
 
 ## 功能
 
