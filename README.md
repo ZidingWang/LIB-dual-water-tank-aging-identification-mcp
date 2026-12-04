@@ -1,5 +1,7 @@
 # Dual Water Tank MCP for Battery Aging Mechanism Identification
 
+<!-- mcp-name: io.github.zidingwang/dual-water-tank-aging-identification-mcp -->
+
 [English](#dual-water-tank-mcp-for-battery-aging-mechanism-identification) | [中文](#dual-water-tank-mcp-for-battery-aging-mechanism-identification-中文)
 
 This project is an MCP server for fitting a lithium-ion full-cell dual-water-tank model from charge/discharge voltage-capacity data. It is designed for battery aging mechanism identification, including parameter fitting, charge/discharge sign handling, capacity-bound adaptation, and batch processing.
@@ -35,7 +37,40 @@ Both figures are from [Han et al., Journal of Power Sources 251 (2014), 38–54]
 - Writes final results to a desktop output folder by default.
 - Runs as an MCP server with ready-to-call tools.
 
-## From GitHub To Installation
+## Quick start without cloning
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) once, then start the local STDIO MCP server:
+
+```bash
+uvx --from "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git" dual-water-tank-mcp
+```
+
+For a JSON-based MCP client (Windows/macOS/Linux), use:
+
+```json
+{
+  "mcpServers": {
+    "dual-water-tank-model": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+    }
+  }
+}
+```
+
+For Codex, use:
+
+```toml
+[mcp_servers.dual-water-tank-model]
+command = "uvx"
+args = ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+startup_timeout_sec = 180
+tool_timeout_sec = 3600
+```
+
+The first run installs dependencies; when started in a terminal, the STDIO server waits for MCP requests. The client needs access to `uvx` on its PATH. For reproducible use, append `@<commit-sha>` to the Git URL. For installed packages, provide absolute paths to your own full-cell data and both electrode OCV files (`anode_path`, `cathode_path`). The source checkout's test-case files are not included in distributed packages. The preview tool only needs the full-cell data.
+
+## From GitHub To Installation (source checkout)
 
 Clone the repository:
 
@@ -293,7 +328,7 @@ test_cases/25C_0.1C/anode.txt
 test_cases/25C_0.1C/cathode.txt
 ```
 
-By default, the MCP uses these test-case electrode files so that a new user can immediately run the demo. For real experiments, pass `anode_path` and `cathode_path` if you want to use a different pair of half-cell OCV curves.
+When running from the source checkout with these files present, the MCP uses them by default. Installed packages do not include test-case or reference data; supply both `anode_path` and `cathode_path` explicitly. For real experiments, always use the appropriate half-cell OCV curves.
 
 ## Output Files
 
@@ -424,7 +459,40 @@ Apache License 2.0 includes an explicit patent license and patent termination la
 - 默认把最终结果输出到桌面文件夹。
 - 可以作为 MCP server 被 Codex、Claude 等 agent 调用。
 
-## 从 GitHub 到安装
+## 无需克隆的一键启动
+
+先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，然后启动本地 STDIO MCP：
+
+```bash
+uvx --from "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git" dual-water-tank-mcp
+```
+
+Windows、macOS、Linux 的通用 JSON MCP 配置：
+
+```json
+{
+  "mcpServers": {
+    "dual-water-tank-model": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+    }
+  }
+}
+```
+
+Codex 配置：
+
+```toml
+[mcp_servers.dual-water-tank-model]
+command = "uvx"
+args = ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+startup_timeout_sec = 180
+tool_timeout_sec = 3600
+```
+
+首次启动会安装依赖；在终端启动后等待 STDIO 请求属正常现象。MCP 客户端需能从 PATH 找到 `uvx`。`@<commit-sha>` 可附加在 Git URL 后以固定版本。安装包不包含源码仓库里的示例及参考资料；使用拟合工具时请传入自己的全电池数据、`anode_path` 与 `cathode_path` 绝对路径。预览工具只需要全电池数据。
+
+## 从 GitHub 到安装（源码克隆方式）
 
 如果项目已经上传到 GitHub，先克隆仓库：
 
@@ -682,7 +750,7 @@ test_cases/25C_0.1C/anode.txt
 test_cases/25C_0.1C/cathode.txt
 ```
 
-默认情况下，MCP 使用这套测试案例里的电极文件，方便新用户下载后立刻跑通 demo。真实实验中，如果要使用自己的半电池 OCV 曲线，请传入 `anode_path` 和 `cathode_path`。
+在源码仓库中运行时，只要文件存在，MCP 默认可以使用这套测试案例里的电极文件。通过安装包运行时不包含示例和参考资料，必须显式传入 `anode_path` 与 `cathode_path`。真实实验中请使用对应的半电池 OCV 曲线。
 
 ## 输出文件
 

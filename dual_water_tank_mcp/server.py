@@ -14,8 +14,8 @@ def _schema_common_fit_properties() -> dict[str, Any]:
     return {
         "direction": {"type": "string", "enum": ["auto", "charge", "discharge"], "default": "auto"},
         "current": {"type": "number", "description": "Current magnitude in A. If omitted, parse C-rate from filename or use 0."},
-        "anode_path": {"type": "string", "description": "Anode half-cell OCV file. Defaults to test_cases/25C_0.1C/anode.txt."},
-        "cathode_path": {"type": "string", "description": "Cathode half-cell OCV file. Defaults to test_cases/25C_0.1C/cathode.txt."},
+        "anode_path": {"type": "string", "description": "Anode half-cell OCV file. Required for installed packages; source checkout defaults to test_cases/25C_0.1C/anode.txt when present."},
+        "cathode_path": {"type": "string", "description": "Cathode half-cell OCV file. Required for installed packages; source checkout defaults to test_cases/25C_0.1C/cathode.txt when present."},
         "output_dir": {"type": "string"},
         "voltage_col": {"oneOf": [{"type": "string"}, {"type": "integer"}], "description": "1-based column number or Excel letter."},
         "capacity_col": {"oneOf": [{"type": "string"}, {"type": "integer"}], "description": "1-based column number or Excel letter."},
@@ -133,7 +133,7 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "serverInfo": {
                     "name": "dual-water-tank-model",
                     "title": "Dual Water Tank Battery Model",
-                    "version": "0.1.0",
+                    "version": "0.1.1",
                     "description": "Automatic charge/discharge sign handling and adaptive GA bounds for the dual water tank full-cell model.",
                 },
                 "instructions": "Use preview_dual_water_tank_data before fitting when column mapping is uncertain.",
