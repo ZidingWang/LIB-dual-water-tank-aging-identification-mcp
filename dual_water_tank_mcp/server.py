@@ -133,7 +133,7 @@ def handle_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "serverInfo": {
                     "name": "dual-water-tank-model",
                     "title": "Dual Water Tank Battery Model",
-                    "version": "0.1.0",
+                    "version": "0.1.1",
                     "description": "Automatic charge/discharge sign handling and adaptive GA bounds for the dual water tank full-cell model.",
                 },
                 "instructions": "Use preview_dual_water_tank_data before fitting when column mapping is uncertain.",

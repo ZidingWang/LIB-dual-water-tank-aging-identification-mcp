@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dual-water-tank-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Dual water tank lithium-ion full-cell model fitting tools and a lightweight MCP server."
 readme = "README.md"
 license = { file = "LICENSE" }
