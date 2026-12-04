@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.zidingwang/dual-water-tank-aging-identification-mcp",
+  "name": "io.github.ZidingWang/dual-water-tank-aging-identification-mcp",
   "title": "Dual Water Tank Battery Model",
   "description": "Fit lithium-ion battery aging parameters from voltage-capacity data.",
   "version": "0.1.1",

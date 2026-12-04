@@ -1,6 +1,6 @@
 # Dual Water Tank MCP for Battery Aging Mechanism Identification
 
-<!-- mcp-name: io.github.zidingwang/dual-water-tank-aging-identification-mcp -->
+<!-- mcp-name: io.github.ZidingWang/dual-water-tank-aging-identification-mcp -->
 
 [English](#dual-water-tank-mcp-for-battery-aging-mechanism-identification) | [中文](#dual-water-tank-mcp-for-battery-aging-mechanism-identification-中文)
 
