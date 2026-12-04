@@ -32,12 +32,22 @@ PROJECT_ROOT = PACKAGE_DIR.parent
 DEFAULT_TEST_CASE_DIR = PROJECT_ROOT / "test_cases" / "25C_0.1C"
 
 
+def _default_electrode_path(filename: str, argument: str) -> Path:
+    path = DEFAULT_TEST_CASE_DIR / filename
+    if not path.is_file():
+        raise ValueError(
+            f"No bundled {filename} is available in this installation. "
+            f"Provide an explicit {argument} path to your half-cell OCV file."
+        )
+    return path
+
+
 def default_anode_path() -> Path:
-    return DEFAULT_TEST_CASE_DIR / "anode.txt"
+    return _default_electrode_path("anode.txt", "anode_path")
 
 
 def default_cathode_path() -> Path:
-    return DEFAULT_TEST_CASE_DIR / "cathode.txt"
+    return _default_electrode_path("cathode.txt", "cathode_path")
 
 
 def default_output_dir() -> Path:

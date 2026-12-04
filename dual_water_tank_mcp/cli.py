@@ -11,8 +11,8 @@ from .workflow import batch_fit, fit_file, preview_file
 def _add_common_fit_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--direction", choices=["auto", "charge", "discharge"], default="auto")
     parser.add_argument("--current", type=float, default=None, help="Current magnitude in A. Defaults to C-rate parsed from filename, then 0.")
-    parser.add_argument("--anode-path", default=None, help="Anode half-cell OCV file. Defaults to test_cases/25C_0.1C/anode.txt.")
-    parser.add_argument("--cathode-path", default=None, help="Cathode half-cell OCV file. Defaults to test_cases/25C_0.1C/cathode.txt.")
+    parser.add_argument("--anode-path", default=None, help="Anode half-cell OCV file. Required for installed packages; source checkout defaults to test_cases/25C_0.1C/anode.txt when present.")
+    parser.add_argument("--cathode-path", default=None, help="Cathode half-cell OCV file. Required for installed packages; source checkout defaults to test_cases/25C_0.1C/cathode.txt when present.")
     parser.add_argument("--output-dir", default=None)
     parser.add_argument("--voltage-col", default=None, help="1-based column number or Excel letter. Auto by default.")
     parser.add_argument("--capacity-col", default=None, help="1-based column number or Excel letter. Auto by default.")
