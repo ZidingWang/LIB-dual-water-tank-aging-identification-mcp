@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+include NOTICE
+include requirements.txt
+recursive-include scripts *.py
+# Distributions contain code only; demo/reference assets may have separate rights.
+prune test_cases
+prune references

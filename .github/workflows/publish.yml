@@ -1,0 +1,147 @@
+name: Publish Python package and MCP Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Build only, publish to PyPI then Registry, or retry Registry alone
+        required: true
+        default: build
+        type: choice
+        options:
+          - build
+          - publish
+          - registry-only
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dual-water-tank-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.stage != 'registry-only'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Build distributions
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check dist/*
+      - name: Verify package identity and archive exclusions
+        run: |
+          python - <<'PY'
+          import json, pathlib, tarfile, tomllib, zipfile
+          project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
+          registry = json.loads(pathlib.Path("server.json").read_text())
+          assert project["name"] == "dual-water-tank-mcp"
+          assert registry["name"] == "io.github.ZidingWang/dual-water-tank-aging-identification-mcp"
+          assert registry["packages"][0]["identifier"] == project["name"]
+          assert registry["version"] == registry["packages"][0]["version"] == project["version"]
+          assert f'mcp-name: {registry["name"]}' in pathlib.Path("README.md").read_text()
+          assert "dual-water-tank-mcp" in project["scripts"]
+          wheels = list(pathlib.Path("dist").glob("*.whl"))
+          sdists = list(pathlib.Path("dist").glob("*.tar.gz"))
+          assert len(wheels) == len(sdists) == 1
+          with zipfile.ZipFile(wheels[0]) as z:
+              wheel_names = z.namelist()
+          with tarfile.open(sdists[0]) as t:
+              sdist_names = t.getnames()
+          for names in (wheel_names, sdist_names):
+              for name in names:
+                  assert not {"references", "test_cases"}.intersection(pathlib.PurePosixPath(name).parts), name
+              assert any(pathlib.PurePosixPath(name).name == "LICENSE" for name in names)
+              assert any(pathlib.PurePosixPath(name).name == "NOTICE" for name in names)
+          PY
+      - name: Test installed wheel through MCP STDIO
+        run: |
+          python -m venv /tmp/dual-water-tank-test
+          /tmp/dual-water-tank-test/bin/python -m pip install dist/*.whl
+          cd /tmp/dual-water-tank-test
+          /tmp/dual-water-tank-test/bin/python - <<'PY'
+          import json, math, pathlib, subprocess, tempfile
+          from importlib.metadata import version
+          with tempfile.TemporaryDirectory() as d:
+              root = pathlib.Path(d)
+              anode, cathode, cell = (root / n for n in ("anode.txt", "cathode.txt", "cell.csv"))
+              z = [i / 20 for i in range(21)]
+              anode.write_text("".join(f"{x} {0.5 - 0.4*x}\n" for x in z))
+              cathode.write_text("".join(f"{x} {4.4 - 0.6*x}\n" for x in z))
+              cell.write_text("voltage_V,capacity_Ah\n" + "".join(f"{3.2+0.8*x},{x}\n" for x in z))
+              args = {"data_file": str(cell), "anode_path": str(anode), "cathode_path": str(cathode),
+                      "voltage_col": 1, "capacity_col": 2, "current": 0.1, "population_size": 20,
+                      "generations": 1, "max_points": 100, "save_outputs": False}
+              requests = [
+                  {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25"}},
+                  {"jsonrpc": "2.0", "method": "notifications/initialized"},
+                  {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+                  {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "preview_dual_water_tank_data", "arguments": {"data_file": str(cell), "voltage_col": 1, "capacity_col": 2}}},
+                  {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "fit_dual_water_tank", "arguments": args}},
+                  {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "fit_dual_water_tank", "arguments": {"data_file": str(cell), "save_outputs": False}}},
+              ]
+              result = subprocess.run(["/tmp/dual-water-tank-test/bin/dual-water-tank-mcp"], input="".join(json.dumps(x)+"\n" for x in requests), text=True, capture_output=True, check=True, timeout=90, cwd=d)
+              responses = {x["id"]: x for x in map(json.loads, result.stdout.splitlines())}
+              assert responses[1]["result"]["serverInfo"]["version"] == version("dual-water-tank-mcp")
+              assert {x["name"] for x in responses[2]["result"]["tools"]} == {"preview_dual_water_tank_data", "fit_dual_water_tank", "batch_fit_dual_water_tank"}
+              assert responses[3]["result"]["structuredContent"]["rows"] == 21
+              fit = responses[4]["result"]["structuredContent"]
+              assert fit["rows"] == 21 and math.isfinite(fit["rmse_V"])
+              assert "anode_path" in responses[5]["error"]["message"]
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error
+
+  pypi:
+    if: github.ref == 'refs/heads/main' && inputs.stage == 'publish'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: python-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+
+  registry:
+    needs: pypi
+    if: ${{ always() && github.ref == 'refs/heads/main' && (inputs.stage == 'registry-only' || (inputs.stage == 'publish' && needs.pypi.result == 'success')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify official publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Validate package metadata
+        run: ./mcp-publisher validate
+      - name: Authenticate and publish MCP Registry metadata
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

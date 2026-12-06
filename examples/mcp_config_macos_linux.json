@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "dual-water-tank-model": {
+      "command": "/path/to/dual-water-tank-mcp/run_mcp.sh",
+      "args": []
+    }
+  }
+}
+
