@@ -42,7 +42,13 @@ Both figures are from [Han et al., Journal of Power Sources 251 (2014), 38–54]
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) once, then start the local STDIO MCP server:
 
 ```bash
-uvx --from "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git" dual-water-tank-mcp
+uvx --from "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git@v1.1.1" dual-water-tank-mcp
+```
+
+Version `1.1.1` is also available on [PyPI](https://pypi.org/project/dual-water-tank-mcp/1.1.1/) and in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ZidingWang%2Fdual-water-tank-aging-identification-mcp/versions/1.1.1).
+
+```bash
+uvx --from "dual-water-tank-mcp==1.1.1" dual-water-tank-mcp
 ```
 
 For a JSON-based MCP client (Windows/macOS/Linux), use:
@@ -52,7 +58,7 @@ For a JSON-based MCP client (Windows/macOS/Linux), use:
   "mcpServers": {
     "dual-water-tank-model": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+      "args": ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git@v1.1.1", "dual-water-tank-mcp"]
     }
   }
 }
@@ -63,21 +69,23 @@ For Codex, use:
 ```toml
 [mcp_servers.dual-water-tank-model]
 command = "uvx"
-args = ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+args = ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git@v1.1.1", "dual-water-tank-mcp"]
 startup_timeout_sec = 180
 tool_timeout_sec = 3600
 ```
 
-The first run installs dependencies; when started in a terminal, the STDIO server waits for MCP requests. The client needs access to `uvx` on its PATH. For reproducible use, append `@<commit-sha>` to the Git URL. For installed packages, provide absolute paths to your own full-cell data and both electrode OCV files (`anode_path`, `cathode_path`). The source checkout's test-case files are not included in distributed packages. The preview tool only needs the full-cell data.
+The first run installs dependencies; when started in a terminal, the STDIO server waits for MCP requests. The client needs access to `uvx` on its PATH. To select a specific commit, replace `@v1.1.1` in the Git URL with `@<commit-sha>`. For installed packages, provide absolute paths to your own full-cell data and both electrode OCV files (`anode_path`, `cathode_path`). The source checkout's test-case files are not included in distributed packages. The preview tool only needs the full-cell data.
 
 ## From GitHub To Installation (source checkout)
 
 Clone the repository:
 
 ```powershell
-git clone <your GitHub repository URL>
+git clone --branch v1.1.1 https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git dual-water-tank-mcp
 cd dual-water-tank-mcp
 ```
+
+On Windows, clone into a short path if the clone reports that a reference file name is too long.
 
 If you already have the source code locally, enter the project root directly, for example:
 
@@ -464,7 +472,13 @@ Apache License 2.0 includes an explicit patent license and patent termination la
 先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，然后启动本地 STDIO MCP：
 
 ```bash
-uvx --from "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git" dual-water-tank-mcp
+uvx --from "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git@v1.1.1" dual-water-tank-mcp
+```
+
+也可以从 [PyPI](https://pypi.org/project/dual-water-tank-mcp/1.1.1/) 安装 `1.1.1`。同一版本可在 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.ZidingWang%2Fdual-water-tank-aging-identification-mcp/versions/1.1.1) 查询。
+
+```bash
+uvx --from "dual-water-tank-mcp==1.1.1" dual-water-tank-mcp
 ```
 
 Windows、macOS、Linux 的通用 JSON MCP 配置：
@@ -474,7 +488,7 @@ Windows、macOS、Linux 的通用 JSON MCP 配置：
   "mcpServers": {
     "dual-water-tank-model": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+      "args": ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git@v1.1.1", "dual-water-tank-mcp"]
     }
   }
 }
@@ -485,21 +499,23 @@ Codex 配置：
 ```toml
 [mcp_servers.dual-water-tank-model]
 command = "uvx"
-args = ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git", "dual-water-tank-mcp"]
+args = ["--from", "git+https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git@v1.1.1", "dual-water-tank-mcp"]
 startup_timeout_sec = 180
 tool_timeout_sec = 3600
 ```
 
-首次启动会安装依赖；在终端启动后等待 STDIO 请求属正常现象。MCP 客户端需能从 PATH 找到 `uvx`。`@<commit-sha>` 可附加在 Git URL 后以固定版本。安装包不包含源码仓库里的示例及参考资料；使用拟合工具时请传入自己的全电池数据、`anode_path` 与 `cathode_path` 绝对路径。预览工具只需要全电池数据。
+首次启动会安装依赖；在终端启动后等待 STDIO 请求属正常现象。MCP 客户端需能从 PATH 找到 `uvx`。如需固定到指定提交，可将 Git URL 中的 `@v1.1.1` 替换为 `@<commit-sha>`。安装包不包含源码仓库里的示例及参考资料；使用拟合工具时请传入自己的全电池数据、`anode_path` 与 `cathode_path` 绝对路径。预览工具只需要全电池数据。
 
 ## 从 GitHub 到安装（源码克隆方式）
 
 如果项目已经上传到 GitHub，先克隆仓库：
 
 ```powershell
-git clone <你的 GitHub 仓库地址>
+git clone --branch v1.1.1 https://github.com/ZidingWang/LIB-dual-water-tank-aging-identification-mcp.git dual-water-tank-mcp
 cd dual-water-tank-mcp
 ```
+
+Windows 上如果克隆时报参考资料文件路径过长，可以换到更短的本地路径再克隆。
 
 如果已经有本地源码，直接进入项目根目录，例如：
 
