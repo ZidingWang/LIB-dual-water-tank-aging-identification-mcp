@@ -3,6 +3,7 @@
 <!-- mcp-name: io.github.ZidingWang/dual-water-tank-aging-identification-mcp -->
 
 [English](#dual-water-tank-mcp-for-battery-aging-mechanism-identification) | [中文](#dual-water-tank-mcp-for-battery-aging-mechanism-identification-中文)
+[View Dual Water Tank MCP on Glama](https://glama.ai/mcp/servers/ZidingWang/LIB-dual-water-tank-aging-identification-mcp)
 
 This project is an MCP server for fitting a lithium-ion full-cell dual-water-tank model from charge/discharge voltage-capacity data. It is designed for battery aging mechanism identification, including parameter fitting, charge/discharge sign handling, capacity-bound adaptation, and batch processing.
 
