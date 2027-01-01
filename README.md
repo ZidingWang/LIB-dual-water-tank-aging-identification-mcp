@@ -1,5 +1,7 @@
 # Dual Water Tank MCP for Battery Aging Mechanism Identification
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zidingwang-lib-dual-water-tank-aging-identification-mcp-8e259581/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zidingwang-lib-dual-water-tank-aging-identification-mcp-8e259581)
+
 <!-- mcp-name: io.github.ZidingWang/dual-water-tank-aging-identification-mcp -->
 
 [English](#dual-water-tank-mcp-for-battery-aging-mechanism-identification) | [中文](#dual-water-tank-mcp-for-battery-aging-mechanism-identification-中文)
